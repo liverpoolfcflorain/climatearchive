@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Climate Archive: Causes, Effects, Solutions and Timeline</title>
-<meta name="description" content="The Climate Archive explains what drives climate change, what it is doing to the world and Pakistan, and what can be done, with an interactive timeline map.">
-<meta property="og:title" content="The Climate Archive">
+<title>Climate in the Public Mind: A History of People’s Perceptions</title>
+<meta name="description" content="An evidence-led history of how public perceptions of climate change changed, with historical polling, Pakistan and global survey findings, visualizations and conclusions.">
+<meta property="og:title" content="Climate in the Public Mind">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -107,23 +107,65 @@ h3{font-size:1.2rem}
 footer{max-width:1040px;margin:0 auto;padding:0 1.25rem 2rem;color:var(--muted);font-size:.9rem}
 @media (max-width:760px){.two,.maps{grid-template-columns:1fr}.bar{grid-template-columns:1fr 3rem}.bar>span:first-child{grid-column:1/-1}.callout{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.bar .t b,.ring{animation:none}.cd{transition:none}.cd:hover{transform:none}}
+
+/* Historical perception and survey visuals */
+.perception-stats .stat b{font-size:clamp(1.65rem,4vw,2.2rem)}
+.poll-panel{padding:1.4rem 1.5rem}
+.poll-chart{display:grid;gap:.85rem;margin:1.15rem 0}
+.pollrow{display:grid;grid-template-columns:minmax(180px,270px) minmax(80px,1fr) 4.3rem;gap:.75rem;align-items:center;font:600 .92rem/1.3 var(--head)}
+.polltrack{height:18px;border-radius:99px;background:var(--tint);position:relative;overflow:visible}
+.polltrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--world),var(--heat))}
+.pollrow b{text-align:right;font:800 1rem var(--head);color:var(--ink)}
+.pollrow.bound .polltrack i{background:repeating-linear-gradient(135deg,var(--pk),var(--pk) 5px,color-mix(in srgb,var(--pk) 48%,var(--card)) 5px,color-mix(in srgb,var(--pk) 48%,var(--card)) 10px)}
+.pollrow.bound .polltrack em{position:absolute;top:-3px;height:24px;border-right:2px dashed var(--pk)}
+.survey-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:stretch}
+.survey-card{padding:1.25rem 1.4rem}
+.survey-card h3{display:block;font-size:1.3rem;margin:.6rem 0}
+.survey-method{font-size:.95rem!important;line-height:1.5!important;color:var(--muted)}
+.chart-note{font-size:.88rem!important;line-height:1.5!important;color:var(--muted);margin:.75rem 0 0!important}
+.chart-note a{color:var(--world);text-decoration-thickness:1px;text-underline-offset:2px}
+.conclusion-steps div{min-height:185px}
+@media(max-width:760px){.pollrow{grid-template-columns:1fr 3.4rem;gap:.3rem .65rem}.pollrow>span:first-child{grid-column:1/-1}.pollrow .polltrack{grid-column:1}.pollrow b{grid-column:2;grid-row:2}.survey-grid{grid-template-columns:1fr}}
+
+
+/* Image-led historical context and deeper perception notes */
+.image-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+.image-story{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.image-story img{display:block;width:100%;height:210px;object-fit:cover;background:var(--tint)}
+.image-story figcaption{padding:.85rem 1rem 1rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.image-story figcaption b{display:inline-block;color:var(--ink);font-family:var(--head);margin-bottom:.25rem}
+.image-story a,.insight-panel a,.drivers-grid a{color:var(--world);text-underline-offset:2px}
+.perception-layers{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.perception-layers .cd{padding:1rem}
+.perception-layers .cd h3{font-size:1.05rem;margin:0 0 .45rem}
+.perception-layers .cd .ic{font:800 .8rem var(--head);width:30px;height:30px;border-radius:50%;margin:0}
+.insight-two{align-items:stretch}
+.insight-panel h3{font-size:1.2rem;margin:.35rem 0 .6rem}
+.insight-panel p{font-size:1rem;line-height:1.55;margin:.45rem 0}
+.lived-panel{margin-bottom:1rem}
+.drivers-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.drivers-grid .cd{padding:1.1rem 1.2rem}
+.drivers-grid .cd h3{margin-bottom:.45rem}
+@media(max-width:760px){.image-story-grid{grid-template-columns:1fr}.image-story img{height:auto;max-height:280px}.perception-layers{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.perception-layers{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="stripes" id="stripes" role="img" aria-label="Warming stripes from blue (cooler years) to red (hotter years)"></div>
-  <div class="in"><div class="brand">The Climate Archive</div><h1>A warming planet, and a country on the front line</h1>
-  <p>Why the climate is changing, what it is already doing to the world and to Pakistan, and how we got here, mapped event by event.</p></div>
+  <div class="in"><div class="brand">Climate in the Public Mind</div><h1>How people came to see climate change</h1>
+  <p>A history of changing awareness, worry, disagreement and demands for action—supported by historical polling and recent surveys, with a focus on Pakistan and the wider world.</p></div>
 </header>
 <nav><div role="tablist" aria-label="Sections">
-  <button role="tab" id="t-causes" aria-controls="causes" aria-selected="true">Causes</button>
+  <button role="tab" id="t-causes" aria-controls="causes" aria-selected="false" tabindex="-1">Climate basics</button>
   <button role="tab" id="t-effects" aria-controls="effects" aria-selected="false" tabindex="-1">Effects</button>
   <button role="tab" id="t-solutions" aria-controls="solutions" aria-selected="false" tabindex="-1">Solutions</button>
   <button role="tab" id="t-timeline" aria-controls="timeline" aria-selected="false" tabindex="-1">Timeline map</button>
-  <button role="tab" id="t-perception" aria-controls="perception" aria-selected="false" tabindex="-1">Perception</button>
+  <button role="tab" id="t-perception" aria-controls="perception" aria-selected="true">History &amp; surveys</button>
 </div></nav>
 <main>
-<section id="causes" role="tabpanel" aria-labelledby="t-causes">
+<section id="causes" role="tabpanel" aria-labelledby="t-causes" hidden>
   <h2>What causes climate change</h2>
   <p class="lede">Heat-trapping gases have built up in the atmosphere because of human activity. The more we add, the more heat stays near the surface.</p>
   <div class="stats">
@@ -189,20 +231,140 @@ footer{max-width:1040px;margin:0 auto;padding:0 1.25rem 2rem;color:var(--muted);
   <div class="detail" id="detail" aria-live="polite"></div>
   <div class="evs" id="evs"></div>
 </section>
-<section id="perception" role="tabpanel" aria-labelledby="t-perception" hidden>
-  <h2>How views on climate change shifted</h2>
-  <p class="lede">Scientists raised the alarm decades before most people noticed. This timeline follows how understanding, organised doubt and public pressure changed, from the first official warnings to today.</p>
+<section id="perception" role="tabpanel" aria-labelledby="t-perception">
+  <h2>History of people’s perceptions of climate change</h2>
+  <p class="lede">Public understanding did not rise smoothly or uniformly. Awareness expanded from the 1980s, concern fluctuated with news and politics, and perceptions diverged sharply in some countries. Recent surveys show broad demand for action, while the Pakistan evidence reveals a gap between personal concern and public priority.</p>
+  <div class="stats perception-stats">
+    <div class="stat"><b>38% → 74%</b><span>U.S. respondents who said they had heard of climate change, 1986 to 1990, <a href="https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcc.321" target="_blank" rel="noopener">per a review of polling</a></span></div>
+    <div class="stat"><b>80%</b><span>Pakistan caregivers concerned about climate impacts on children in a 2023 <a href="https://documents1.worldbank.org/curated/en/099620311302337812/pdf/IDU0953f16290511e04abb0af26053e6738baa31.pdf" target="_blank" rel="noopener">World Bank survey</a></span></div>
+    <div class="stat"><b>80%</b><span>Global respondents wanting stronger national climate commitments in 2024 <a href="https://www.undp.org/publications/peoples-climate-vote-2024" target="_blank" rel="noopener">UNDP survey</a></span></div>
+  </div>
+
+  <h3 class="sub" style="margin-top:0">Three moments that changed the conversation</h3>
+  <p class="lede">The photographs below illustrate different ways the issue became visible: scientific testimony, youth-led civic action and a disaster that made climate risk immediate for families. Images illustrate historical context; they do not themselves prove a change in public opinion.</p>
+  <div class="image-story-grid">
+    <figure class="image-story">
+      <img src="images/hansen-senate-1988.jpg" alt="NASA scientist James Hansen testifying before a U.S. Senate committee in the 1980s" loading="lazy">
+      <figcaption><b>1988 · From research to headlines</b><br>NASA scientist James Hansen told a U.S. Senate committee that the greenhouse effect had been detected. The testimony helped bring climate change into major news coverage. Image: <a href="https://www.zinnedproject.org/news/tdih/james-hansen-testified-senate-climate-change/" target="_blank" rel="noopener">Zinn Education Project</a>.</figcaption>
+    </figure>
+    <figure class="image-story">
+      <img src="images/fridays-for-future-berlin.jpg" alt="Young people at a Fridays for Future climate strike holding banners in Berlin" loading="lazy">
+      <figcaption><b>2018–19 · Young people claim a voice</b><br>School strikes turned climate concern into public participation and intergenerational debate. Photo: Berlin climate strike, 25 January 2019; image identified as from Wikipedia by the <a href="https://inhabitingtheanthropocene.com/2020/11/18/fridays-for-future-a-new-movement/" target="_blank" rel="noopener">source article</a>.</figcaption>
+    </figure>
+    <figure class="image-story">
+      <img src="images/pakistan-floods-2022.webp" alt="A child carrying belongings through a flood-affected area of Pakistan in 2022" loading="lazy">
+      <figcaption><b>2022 · Climate risk becomes local</b><br>Floods affected 33 million people in Pakistan and put millions of children at risk. Disasters can make climate impacts more visible, though one event cannot explain every person’s beliefs. Photo credit: UNICEF/UN0691098/Sami Malik, <a href="https://www.unicef.org/press-releases/more-three-million-children-risk-devastating-floods-hit-pakistan" target="_blank" rel="noopener">UNICEF Pakistan</a>.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="sub">“Perception” is more than one opinion</h3>
+  <p class="lede">A person may recognize the term but be unsure about the cause, feel worried but rank other problems first, or support climate policy without changing daily behaviour. Keeping these measures separate makes survey conclusions more useful.</p>
+  <div class="grid perception-layers">
+    <div class="cd"><h3><span class="ic">01</span>Awareness</h3><p>Have people heard about climate change? In U.S. polls, reported awareness rose rapidly in the late 1980s. Awareness alone does not show whether someone understands the science.</p></div>
+    <div class="cd"><h3><span class="ic">02</span>Understanding</h3><p>Do people recognize that human activities are warming the planet? This can differ from accepting that temperatures are changing or that impacts are serious.</p></div>
+    <div class="cd"><h3><span class="ic">03</span>Concern and risk</h3><p>How worried are people, and do they think impacts will affect them, their family or future generations? Personal experience can shape what feels close and urgent.</p></div>
+    <div class="cd"><h3><span class="ic">04</span>Priority and agency</h3><p>Does climate rank among the most urgent problems, and do people believe they or their leaders can make a difference? Concern may coexist with limited trust or practical options.</p></div>
+    <div class="cd"><h3><span class="ic">05</span>Policy support and action</h3><p>Support for stronger national commitments is a public attitude. It is not the same as voting behaviour, willingness to pay, or taking a specific personal action.</p></div>
+  </div>
+
+  <h3 class="sub">A changing public story</h3>
+  <p class="lede">Use the filters to follow different strands. These are turning points in public discussion and polling—not proof that any single event changed everyone’s views.</p>
   <div class="ctl" id="pf">
     <button class="pchip" data-pf="all" aria-pressed="true">All</button>
-    <button class="pchip" data-pf="sci" aria-pressed="false">Science</button>
-    <button class="pchip" data-pf="dbt" aria-pressed="false">Doubt</button>
-    <button class="pchip" data-pf="pub" aria-pressed="false">Public</button>
+    <button class="pchip" data-pf="sci" aria-pressed="false">Science &amp; awareness</button>
+    <button class="pchip" data-pf="dbt" aria-pressed="false">Disagreement</button>
+    <button class="pchip" data-pf="pub" aria-pressed="false">Public action</button>
     <button class="pchip" data-pf="pk" aria-pressed="false">Pakistan</button>
   </div>
   <div class="pt" id="ptl"></div>
+
+  <h3 class="sub">What the long-running U.S. polling shows</h3>
+  <p class="lede">Gallup’s recurring U.S. question on whether people worry about global warming finds swings, not a one-way rise: concern was relatively low in 1997, peaked in 2000, and was near the historical average in 2023–24. These are U.S. results, not a proxy for the world.</p>
+  <div class="panel poll-panel">
+    <div class="poll-chart" role="img" aria-label="Gallup U.S. polling: 50 percent concerned in 1997, 72 percent in 2000, and 61 percent in 2023 to 2024">
+      <div class="pollrow"><span>1997 · trend low</span><span class="polltrack"><i style="width:50%"></i></span><b>50%</b></div>
+      <div class="pollrow"><span>2000 · trend high</span><span class="polltrack"><i style="width:72%"></i></span><b>72%</b></div>
+      <div class="pollrow"><span>2023–24 · latest in source</span><span class="polltrack"><i style="width:61%"></i></span><b>61%</b></div>
+    </div>
+    <p class="chart-note">Concern means “a great deal” or “a fair amount.” Gallup describes 2023–24 as an average from two annual surveys; its trend dates to 1989. Values shown are selected points, not every annual reading. Source: <a href="https://news.gallup.com/poll/355427/americans-concerned-global-warming.aspx" target="_blank" rel="noopener">Gallup, 2024</a>.</p>
+  </div>
+
+  <h3 class="sub">Survey findings: Pakistan and the world</h3>
+  <p class="lede">The surveys below answer different questions and cover different populations. Read them as separate snapshots, not a direct country-versus-world ranking or a single time series.</p>
+  <div class="grid survey-grid">
+    <article class="cd p survey-card">
+      <span class="tag">Pakistan · March 2023</span>
+      <h3>Concern is high, but climate is not always a top priority</h3>
+      <p class="survey-method">World Bank / Gallup Pakistan phone survey of 2,000 parents or caregivers of children aged 5–17. The weighted survey is nationally representative of that target group, not every adult.</p>
+      <div class="poll-chart" role="img" aria-label="Pakistan survey findings: around 80 percent worried about climate impacts on children; under 25 percent named climate change among the top three issues; fewer than half attributed warming to human activity; 92 percent said energy conservation is important">
+        <div class="pollrow"><span>Worried about climate impacts on children</span><span class="polltrack"><i style="width:80%"></i></span><b>~80%</b></div>
+        <div class="pollrow bound"><span>Named climate among top 3 problems</span><span class="polltrack"><i style="width:24%"></i><em style="left:25%"></em></span><b>&lt;25%</b></div>
+        <div class="pollrow bound"><span>Recognized human cause of warming</span><span class="polltrack"><i style="width:49%"></i><em style="left:50%"></em></span><b>&lt;50%</b></div>
+        <div class="pollrow"><span>Considered energy conservation important</span><span class="polltrack"><i style="width:92%"></i></span><b>92%</b></div>
+      </div>
+      <p class="chart-note">Rows marked “&lt;” are upper bounds reported by the study summary; the bar stops just short of that ceiling and does not imply an exact value. The questions measure different things: concern, issue priority, understanding of causes and energy attitudes.</p>
+      <p class="chart-note">Source: <a href="https://documents1.worldbank.org/curated/en/099620311302337812/pdf/IDU0953f16290511e04abb0af26053e6738baa31.pdf" target="_blank" rel="noopener">Asad, Dahlin &amp; Barón, World Bank, 2023</a>.</p>
+    </article>
+    <article class="cd survey-card">
+      <span class="tag">Global · 2024</span>
+      <h3>People report worry and ask governments to act</h3>
+      <p class="survey-method">UNDP / University of Oxford / GeoPoll’s Peoples’ Climate Vote surveyed over 73,000 people in 77 countries—covering 87% of the world’s population—using randomized mobile telephone interviews and population weighting.</p>
+      <div class="poll-chart" role="img" aria-label="Global 2024 survey findings: 53 percent more worried than the previous year, 56 percent think about climate change daily or weekly, 80 percent want stronger national commitments, 72 percent want a quick transition from fossil fuels, 78 percent want more protection from extreme weather">
+        <div class="pollrow"><span>More worried than last year</span><span class="polltrack"><i style="width:53%"></i></span><b>53%</b></div>
+        <div class="pollrow"><span>Think about climate daily or weekly</span><span class="polltrack"><i style="width:56%"></i></span><b>56%</b></div>
+        <div class="pollrow"><span>Want stronger national commitments</span><span class="polltrack"><i style="width:80%"></i></span><b>80%</b></div>
+        <div class="pollrow"><span>Want a quick move from fossil fuels</span><span class="polltrack"><i style="width:72%"></i></span><b>72%</b></div>
+        <div class="pollrow"><span>Want more protection from extreme weather</span><span class="polltrack"><i style="width:78%"></i></span><b>78%</b></div>
+      </div>
+      <p class="chart-note">Bars show the percentage selecting the stated response. The study’s 2024 questions differ from its 2021 edition, so the two editions should not be treated as a comparable trend.</p>
+      <p class="chart-note">Source: <a href="https://www.undp.org/publications/peoples-climate-vote-2024" target="_blank" rel="noopener">UNDP and University of Oxford, 2024</a>; <a href="https://www.undp.org/pakistan/press-releases/80-percent-people-globally-want-stronger-climate-action-governments-according-un-development-programme-survey" target="_blank" rel="noopener">survey methods and headline findings</a>.</p>
+    </article>
+  </div>
+
+  <h3 class="sub">Pakistan: from low familiarity to measured concern</h3>
+  <div class="two insight-two">
+    <div class="panel insight-panel">
+      <span class="tag">2006 · international polling</span>
+      <h3>Many respondents had not heard of global warming</h3>
+      <p>A 2009 Yale review of international climate opinion reported that a 2006 Pew Global Attitudes survey found large majorities in Pakistan had never heard of global warming. At that time, international polling on climate change in lower-income countries was still sparse.</p>
+      <p class="chart-note">The review does not provide a Pakistan percentage in the summary passage cited here. The finding is therefore described in words, not turned into a numeric chart.</p>
+      <p class="chart-note">Source: <a href="https://climatecommunication.yale.edu/app/uploads/2016/02/2009_07_International-Public-Opinion.pdf" target="_blank" rel="noopener">Leiserowitz, International Public Opinion, Perception, and Understanding, 2009</a>.</p>
+    </div>
+    <div class="panel insight-panel">
+      <span class="tag">2023 · caregiver survey</span>
+      <h3>Concern about children’s future is prominent</h3>
+      <p>In the later World Bank/Gallup Pakistan study, around 80% of surveyed caregivers expressed deep concern about climate impacts on children. Fewer than half identified human activity as the cause of warming, showing that strong concern does not automatically mean strong understanding of the cause.</p>
+      <p class="chart-note">This is a historical contrast, not a direct before-and-after comparison: the surveys used different samples, methods and questions. It cannot isolate what caused any change in public awareness.</p>
+      <p class="chart-note">Source: <a href="https://documents1.worldbank.org/curated/en/099620311302337812/pdf/IDU0953f16290511e04abb0af26053e6738baa31.pdf" target="_blank" rel="noopener">World Bank, Climate Silence in Pakistan, 2023</a>.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">What recent evidence suggests about lived experience</h3>
+  <div class="panel insight-panel lived-panel">
+    <p>In the 2024 Peoples’ Climate Vote, 43% of respondents worldwide said their community had experienced worse-than-usual extreme weather over the previous year. In the survey analysis, those reporting worse weather were more likely than others to think about climate change at least weekly (+19 percentage points), to say they had become more worried (+37 points), and to say climate change affected major life decisions (+20 points).</p>
+    <p><b>Interpretation:</b> the relationship is an association in survey responses, not proof that a weather event caused a particular person’s opinion. Personal experience sits alongside education, media, politics, income and trust as influences on how people interpret climate change.</p>
+    <p class="chart-note">Source: <a href="https://www.undp.org/publications/peoples-climate-vote-2024" target="_blank" rel="noopener">UNDP / University of Oxford Peoples’ Climate Vote 2024</a>.</p>
+  </div>
+
+  <h3 class="sub">Why public views changed—and why they still differ</h3>
+  <div class="grid drivers-grid">
+    <div class="cd"><h3>Science and visibility</h3><p>Better measurements and climate research accumulated over decades. Public attention rose when scientific findings reached news media and political debate, especially around 1988. Earlier audiences often recognized “global warming” without knowing its human causes.</p><p class="chart-note">Historical synthesis: <a href="https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcc.321" target="_blank" rel="noopener">Capstick et al., 2015</a>.</p></div>
+    <div class="cd"><h3>Politics and identity</h3><p>In the U.S., climate opinion became more politically divided from the late 1990s onward. Survey research shows that partisan differences widened on whether warming was already happening and whether human activity was responsible. The U.S. pattern should not be assumed to describe every country.</p><p class="chart-note">Evidence: <a href="https://news.gallup.com/poll/107569/climatechange-views-republicandemocratic-gaps-expand.aspx" target="_blank" rel="noopener">Gallup, 2008</a>.</p></div>
+    <div class="cd"><h3>Experience, fairness and trust</h3><p>Floods, heat and other extremes can make climate impacts feel immediate; questions about who caused harm and who should pay add a fairness dimension. But concern does not erase pressures such as inflation, jobs, health or limited access to trusted information.</p><p class="chart-note">Pakistan survey evidence: <a href="https://documents1.worldbank.org/curated/en/099620311302337812/pdf/IDU0953f16290511e04abb0af26053e6738baa31.pdf" target="_blank" rel="noopener">World Bank, 2023</a>.</p></div>
+  </div>
+
+  <h3 class="sub">What we can conclude</h3>
+  <div class="steps conclusion-steps">
+    <div><h4>Awareness is not the same as understanding</h4><p>People began hearing about climate change more often in the late 1980s, but early surveys found confused ideas about its causes. In Pakistan’s 2023 caregiver survey, fewer than half identified human activity as the cause of warming.</p></div>
+    <div><h4>Concern rises and falls with context</h4><p>U.S. polling shows concern fluctuating over decades rather than climbing steadily. Research links public views to political debate, economic conditions and media attention; lived experience can also make climate risks more salient.</p></div>
+    <div><h4>Concern can coexist with low priority</h4><p>In Pakistan, around eight in ten caregivers worried about impacts on children, yet fewer than one in four placed climate among the country’s top three problems. Immediate economic and social pressures compete for attention.</p></div>
+    <div><h4>Support for action is broad—but not identical to action</h4><p>The 2024 global survey found large majorities wanting stronger commitments, a faster energy transition and more protection. Pakistan’s survey likewise found concern and support for some environmentally friendly choices, while practical action and trust remain uneven.</p></div>
+  </div>
+  <div class="callout"><div class="big">Key finding</div><div><h3>The history is uneven, and perception has several parts</h3><p>Awareness, belief in human causes, personal worry, issue priority and policy support are distinct attitudes. The evidence shows growing public visibility and strong present-day demand for action, alongside fluctuations, polarization and a persistent gap between concern and what people prioritize or do.</p></div></div>
+  <p class="sol-note"><b>How to read these surveys:</b> The World Bank/Gallup Pakistan sample was 2,000 caregivers of school-aged children, contacted by mobile phone in March 2023; the report notes phone coverage and hard-to-reach households as limits. UNDP/Oxford/GeoPoll’s 2024 survey used randomized telephone interviews across 77 countries; global estimates were population-weighted. Neither survey alone proves that disasters caused opinion changes. Percentages refer to the questions and populations described above.</p>
 </section>
 </main>
-<footer><b>The Climate Archive.</b> The warming stripes in the header are illustrative, not real temperature data. Figures are rounded and based on IPCC, WMO, NOAA, World Bank and Government of Pakistan reporting. The maps are simplified drawings, not survey-accurate. Check original sources before citing.</footer>
+<footer><b>Climate in the Public Mind.</b> Historical polling and the survey findings on this page are cited beside the relevant charts and timeline entries. Poll questions, samples and methods differ; percentages should be interpreted in their stated context. The warming stripes are illustrative, not temperature data. The separate climate basics, impacts, solutions and event-map tabs are supporting context, not the main research focus.</footer>
 
 <script>
 (function(){
@@ -327,24 +489,21 @@ $('play').addEventListener('click',function(){if(timer)return stop();if(cur>=lis
 filt();draw();
 
 // Perception timeline
-var pl={sci:'Science',dbt:'Doubt',pub:'Public',pk:'Pakistan'};
-var pe=[[1965,'sci','📜','Advisers warn the US President','A US science advisory panel tells President Johnson that rising CO₂ from fossil fuels could change the climate.'],
-[1979,'sci','🔬','First World Climate Conference','Scientists meet in Geneva, and a US report estimates that doubling CO₂ would warm the planet by about 3°C.'],
-[1988,'pub','🎤','Hansen tells the US Senate','NASA scientist James Hansen says global warming has begun. News coverage surges and the issue enters public view.'],
-[1989,'dbt','🏢','Industry forms a lobby group','The Global Climate Coalition is set up by companies to oppose limits on emissions and stress scientific uncertainty.'],
-[1998,'dbt','📄','A leaked memo plans to keep doubt alive','An oil industry memo proposes spreading uncertainty about the science, a tactic that slowed action for years.'],
-[2006,'pub','🎬','An Inconvenient Truth','Al Gore’s film reaches millions and makes climate change a mainstream topic, though it also deepens political divides.'],
-[2007,'sci','✅','Warming is “unequivocal”','The IPCC says warming is clear and that human activity is very likely the main cause.'],
-[2009,'dbt','✉️','Climategate and Copenhagen','Leaked scientists’ emails fuel a media storm just before the COP15 summit. Several inquiries clear the scientists of misconduct.'],
-[2013,'sci','📊','Consensus is measured','The IPCC calls human influence extremely likely, and studies find about 97% of relevant papers agree on human-caused warming.'],
-[2014,'pub','🚶','People’s Climate March','Around 400,000 people march in New York, one of the largest climate protests to that date.'],
-[2015,'pk','🥵','Karachi heatwave sparks anger','Heat deaths and power cuts lead to public criticism of how prepared the city was and push heat risk into debate.'],
-[2018,'pub','✊','Greta Thunberg’s school strike','A solo protest outside the Swedish parliament grows into a global youth movement called Fridays for Future.'],
-[2019,'pub','📣','“Climate emergency” enters everyday language','Millions join global climate strikes, and news outlets start using stronger words such as emergency and crisis.'],
-[2021,'sci','🧪','Human influence is “unequivocal”','The IPCC’s sixth assessment states plainly that humans have warmed the atmosphere, oceans and land.'],
-[2022,'pk','🌊','Pakistan becomes a symbol of climate injustice','The floods draw global attention, and the UN chief visits. A low-emitting country suffers huge losses, which boosts support for loss and damage funding.'],
-[2023,'pub','🔥','The “global boiling” warning','After record summer heat, the UN Secretary-General says the era of global warming has given way to global boiling.'],
-[2024,'pk','🌫️','Smog puts climate and health on every doorstep','Lahore’s hazardous air closes schools and makes pollution, heat and health a daily conversation in Punjab.']];
+var pl={sci:'Science & awareness',dbt:'Disagreement',pub:'Public action',pk:'Pakistan'};
+var pe=[
+[1965,'sci','📜','A warning reaches the White House','A U.S. science advisory panel warns President Lyndon Johnson that rising carbon dioxide from fossil fuels could alter the climate. The warning was official, but public awareness remained limited.'],
+[1981,'sci','🗞️','Polling finds awareness still incomplete','A U.S. survey found 38% had heard or read about the greenhouse effect. Early polls also show that recognition and understanding were different: many people did not yet connect warming to fossil-fuel emissions. <a href="https://history.aip.org/climate/public2.htm" target="_blank" rel="noopener">AIP history</a>'],
+[1988,'pub','🎤','Climate change becomes a major public issue','NASA scientist James Hansen’s Senate testimony that warming had begun received front-page attention. Historical reviews identify 1988 as a turning point in U.S. public visibility. <a href="https://climatecommunication.yale.edu/app/uploads/2016/02/2009_07_International-Public-Opinion.pdf" target="_blank" rel="noopener">Yale review</a>'],
+[1990,'sci','📈','Awareness rises quickly','A review of U.S. polls reports that the share who had heard of climate change increased from roughly 39–45% in 1986 to about 74% by 1990. Concern also rose sharply during the late 1980s, although question wording varied across studies. <a href="https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcc.321" target="_blank" rel="noopener">Capstick et al., 2015</a>'],
+[1997,'dbt','🗳️','Climate debate becomes more partisan','During the Kyoto Protocol debate, U.S. views began separating by party. In Gallup polling, belief that warming had already begun was nearly equal among strong Democrats and Republicans in fall 1997 (72% vs. 68%), but the gap widened after months of intense debate. <a href="https://www.resources.org/archives/american-opinion-on-global-warming-the-impact-of-the-fall-1997-debate/" target="_blank" rel="noopener">Resources for the Future</a>'],
+[2000,'pub','📊','U.S. concern reaches a high point','Gallup later reported that U.S. worry about global warming reached 72% in 2000, after a low of 50% in 1997. This shows that public concern can shift substantially over a short period. <a href="https://news.gallup.com/poll/355427/americans-concerned-global-warming.aspx" target="_blank" rel="noopener">Gallup trend summary</a>'],
+[2008,'dbt','📺','Partisan differences become clear','Gallup found 76% of Democrats but 41% of Republicans said climate change effects had already begun. Political identity increasingly shaped how Americans interpreted evidence and media coverage. <a href="https://news.gallup.com/poll/107569/climatechange-views-republicandemocratic-gaps-expand.aspx" target="_blank" rel="noopener">Gallup, 2008</a>'],
+[2015,'pub','🤝','Paris Agreement gives climate action a global stage','Nearly 200 governments adopted the Paris Agreement. Public debate increasingly focused not only on whether climate change was happening, but what governments should do and who should bear the costs.'],
+[2018,'pub','✊','Youth strikes make future generations visible','Greta Thunberg’s school strike helped inspire Fridays for Future and large youth-led demonstrations, making intergenerational fairness and the right to a liveable future more visible in public debate.'],
+[2021,'pub','🌍','A global survey asks whether climate is an emergency','In the first UNDP Peoples’ Climate Vote, 64% of respondents across 50 countries said climate change was a global emergency. The 2021 survey used a different method and questions from the 2024 edition, so the two percentages are not a valid trend comparison. <a href="https://www.undp.org/press-releases/worlds-largest-survey-public-opinion-climate-change-majority-people-call-wide-ranging-action" target="_blank" rel="noopener">UNDP, 2021 release</a>'],
+[2023,'pk','📞','Pakistan survey reveals a concern–priority gap','A nationally representative phone survey of 2,000 parents and caregivers found about 80% worried about climate impacts on children, but fewer than a quarter put climate change among Pakistan’s top three problems. Concern was widespread; competing daily priorities mattered. <a href="https://documents1.worldbank.org/curated/en/099620311302337812/pdf/IDU0953f16290511e04abb0af26053e6738baa31.pdf" target="_blank" rel="noopener">World Bank, 2023</a>'],
+[2024,'pub','📊','Global support for stronger action is measured at scale','The UNDP/Oxford/GeoPoll survey covered 77 countries. Globally, 53% said they were more worried than the previous year and 80% wanted stronger national climate commitments. This measures current opinion, not a comparable historical trend. <a href="https://www.undp.org/publications/peoples-climate-vote-2024" target="_blank" rel="noopener">UNDP, 2024</a>']
+];
 function pdraw(f){$('ptl').innerHTML=pe.filter(function(e){return f==='all'||e[1]===f}).map(function(e){return '<div class="pi '+e[1]+'"><div class="y">'+e[0]+'</div><div class="cd"><span class="tag">'+pl[e[1]]+'</span><h3><span class="ic">'+e[2]+'</span>'+e[3]+'</h3><p>'+e[4]+'</p></div></div>'}).join('')}
 document.querySelectorAll('.pchip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.pchip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});pdraw(c.dataset.pf)})});
 pdraw('all');
